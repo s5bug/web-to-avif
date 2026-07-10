@@ -7,9 +7,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "biome check && svelte-check && astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "fmt": "biome check --write"
   },
   "dependencies": {
     "@astrojs/svelte": "^9.0.1",
@@ -18,5 +19,10 @@
     "modern-normalize": "^3.0.1",
     "svelte": "^5.56.4",
     "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "@biomejs/biome": "2.5.3",
+    "svelte-check": "^4.7.2"
   }
 }

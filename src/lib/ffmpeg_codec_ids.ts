@@ -140,7 +140,7 @@ export enum AVCodecID {
   AV_CODEC_ID_ANM,
   AV_CODEC_ID_BINKVIDEO,
   AV_CODEC_ID_IFF_ILBM,
-   AV_CODEC_ID_IFF_BYTERUN1 = AV_CODEC_ID_IFF_ILBM,
+  AV_CODEC_ID_IFF_BYTERUN1 = AV_CODEC_ID_IFF_ILBM,
   AV_CODEC_ID_KGV1,
   AV_CODEC_ID_YOP,
   AV_CODEC_ID_VP8,
@@ -282,7 +282,7 @@ export enum AVCodecID {
   AV_CODEC_ID_WEBP_ANIM,
 
   /* various PCM "codecs" */
-  AV_CODEC_ID_FIRST_AUDIO = 0x10000,     ///< A dummy id pointing at the start of audio codecs
+  // AV_CODEC_ID_FIRST_AUDIO = 0x10000, ///< A dummy id pointing at the start of audio codecs
   AV_CODEC_ID_PCM_S16LE = 0x10000,
   AV_CODEC_ID_PCM_S16BE,
   AV_CODEC_ID_PCM_U16LE,
@@ -435,7 +435,7 @@ export enum AVCodecID {
   AV_CODEC_ID_IMC,
   AV_CODEC_ID_MUSEPACK7,
   AV_CODEC_ID_MLP,
-  AV_CODEC_ID_GSM_MS, /* as found in WAV */
+  AV_CODEC_ID_GSM_MS /* as found in WAV */,
   AV_CODEC_ID_ATRAC3,
   AV_CODEC_ID_APE,
   AV_CODEC_ID_NELLYMOSER,
@@ -517,10 +517,10 @@ export enum AVCodecID {
   AV_CODEC_ID_APPLE_APAC,
 
   /* subtitle codecs */
-  AV_CODEC_ID_FIRST_SUBTITLE = 0x17000,          ///< A dummy ID pointing at the start of subtitle codecs.
+  // AV_CODEC_ID_FIRST_SUBTITLE = 0x17000, ///< A dummy ID pointing at the start of subtitle codecs.
   AV_CODEC_ID_DVD_SUBTITLE = 0x17000,
   AV_CODEC_ID_DVB_SUBTITLE,
-  AV_CODEC_ID_TEXT,  ///< raw UTF-8 text
+  AV_CODEC_ID_TEXT, ///< raw UTF-8 text
   AV_CODEC_ID_XSUB,
   AV_CODEC_ID_SSA,
   AV_CODEC_ID_MOV_TEXT,
@@ -547,7 +547,7 @@ export enum AVCodecID {
   AV_CODEC_ID_IVTV_VBI,
 
   /* other specific kind of codecs (generally used for attachments) */
-  AV_CODEC_ID_FIRST_UNKNOWN = 0x18000,           ///< A dummy ID pointing at the start of various fake codecs.
+  // AV_CODEC_ID_FIRST_UNKNOWN = 0x18000, ///< A dummy ID pointing at the start of various fake codecs.
   AV_CODEC_ID_TTF = 0x18000,
 
   AV_CODEC_ID_SCTE_35, ///< Contain timestamp estimated through PCR of program stream.
@@ -564,14 +564,13 @@ export enum AVCodecID {
   AV_CODEC_ID_LCEVC,
   AV_CODEC_ID_SMPTE_436M_ANC,
 
-
   AV_CODEC_ID_PROBE = 0x19000, ///< codec_id is not known (like AV_CODEC_ID_NONE) but lavf should attempt to identify it
 
-  AV_CODEC_ID_MPEG2TS = 0x20000, /**< _FAKE_ codec to indicate a raw MPEG-2 TS
-   * stream (only used by libavformat) */
-  AV_CODEC_ID_MPEG4SYSTEMS = 0x20001, /**< _FAKE_ codec to indicate a MPEG-4 Systems
-   * stream (only used by libavformat) */
-  AV_CODEC_ID_FFMETADATA = 0x21000,   ///< Dummy codec for streams containing only metadata information.
+  AV_CODEC_ID_MPEG2TS = 0x20000 /**< _FAKE_ codec to indicate a raw MPEG-2 TS
+   * stream (only used by libavformat) */,
+  AV_CODEC_ID_MPEG4SYSTEMS = 0x20001 /**< _FAKE_ codec to indicate a MPEG-4 Systems
+   * stream (only used by libavformat) */,
+  AV_CODEC_ID_FFMETADATA = 0x21000, ///< Dummy codec for streams containing only metadata information.
   AV_CODEC_ID_WRAPPED_AVFRAME = 0x21001, ///< Passthrough codec, AVFrames wrapped in AVPacket
   /**
    * Dummy null video codec, useful mainly for development and debugging.
