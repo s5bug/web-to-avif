@@ -1,6 +1,8 @@
 <script module lang="ts">
 import LibAV from 'libav.js/from-browser-to-avif'
 import { onMount, untrack } from 'svelte'
+import libavFactoryUrl from '../../node_modules/libav.js/dist/libav-6.9.8.1-from-browser-to-avif.wasm.mjs?url'
+import libavWasmUrl from '../../node_modules/libav.js/dist/libav-6.9.8.1-from-browser-to-avif.wasm.wasm?url'
 import { AVCodecID } from '../lib/ffmpeg_codec_ids.ts'
 
 let libav: Promise<LibAV.LibAV>
@@ -9,8 +11,10 @@ if (import.meta.env.SSR) {
 } else {
   libav = LibAV.LibAV({
     noworker: false,
-    nothreads: false,
-    yesthreads: true,
+    nothreads: true,
+    yesthreads: false,
+    toImport: libavFactoryUrl,
+    wasmurl: libavWasmUrl,
   })
 }
 
@@ -124,7 +128,7 @@ const setupEncoder = async (
       time_base: [1, 1000000],
       options: {
         'cpu-used': '4',
-        'row-mt': '1',
+        // 'row-mt': '1',
         crf: '40',
         flags: '+global_header',
       },
