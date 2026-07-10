@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "biome check && svelte-check && astro check && astro build",
+    "build": "astro sync && biome check && svelte-check && astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "fmt": "biome check --write"
