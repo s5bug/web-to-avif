@@ -1,5 +1,6 @@
 ---
-
+import 'modern-normalize/modern-normalize.css'
+import Converter from '../components/Converter.svelte'
 ---
 
 <html lang="en">
@@ -12,6 +13,14 @@
 		<title>Astro</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<h1>video to AVIF</h1>
+
+	  <Converter client:load />
 	</body>
 </html>
+
+<style>
+	:root {
+		color-scheme: dark light;
+	}
+</style>
